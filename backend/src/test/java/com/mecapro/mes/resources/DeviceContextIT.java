@@ -21,6 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ActiveProfiles("local")
+@org.springframework.transaction.annotation.Transactional
 @TestPropertySource(properties = {
     "mecapro.demo.seed.enabled=true",
     "mecapro.demo.seed.password=DemoTestSecret123!"

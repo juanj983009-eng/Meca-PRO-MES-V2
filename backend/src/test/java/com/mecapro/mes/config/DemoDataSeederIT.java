@@ -384,20 +384,23 @@ class DemoDataSeederIT extends PostgresContainerBase {
         assertThat(hp4Ops.get(0).getSequenceNo()).isEqualTo(10);
         assertThat(hp4Ops.get(0).getStatus()).isEqualTo(OperationStatus.PENDING);
 
-        // 5. Invariant check: No demo data uses future states
-        List<WorkOrder> allWos = workOrderRepository.findAll();
+        // Check the seeded scenario, not unrelated records created by other tests.
+        List<WorkOrder> allWos = List.of(ot1, ot2, ot3);
         assertThat(allWos).allMatch(wo -> wo.getStatus() == WorkOrderStatus.DRAFT || wo.getStatus() == WorkOrderStatus.CONFIRMED);
 
-        List<Hp> allHps = hpRepository.findAll();
+        List<Hp> allHps = List.of(hp1, hp2, hp3, hp4);
         assertThat(allHps).allMatch(hp -> hp.getStatus() == HpStatus.PLANNED);
 
-        List<Operation> allOps = operationRepository.findAll();
+        List<Operation> allOps = java.util.stream.Stream.of(hp1Ops, hp2Ops, hp3Ops, hp4Ops)
+            .flatMap(List::stream).toList();
         assertThat(allOps).allMatch(op -> op.getStatus() == OperationStatus.PENDING
             || op.getStatus() == OperationStatus.READY
             || op.getStatus() == OperationStatus.SCHEDULED);
 
         // Phase 4 baseline schedule verification
-        assertThat(operationScheduleRepository.count()).isEqualTo(1L);
+        UUID seededScheduleId = UUID.nameUUIDFromBytes(
+            "schedule:OT-DEMO-001:HP-001:OP-10".getBytes(StandardCharsets.UTF_8));
+        assertThat(operationScheduleRepository.findById(seededScheduleId)).isPresent();
     }
 
     @Test

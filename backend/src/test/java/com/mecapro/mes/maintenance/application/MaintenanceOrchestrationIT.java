@@ -182,6 +182,7 @@ class MaintenanceOrchestrationIT extends PostgresContainerBase {
     }
 
     @Test
+    @org.springframework.transaction.annotation.Transactional
     @DisplayName("Active execution + downtime: release returns machine to DETENIDA without resuming execution or closing downtime")
     void activeExecutionAndDowntimeCoexistence() {
         Instant now = Instant.now().truncatedTo(ChronoUnit.MILLIS);

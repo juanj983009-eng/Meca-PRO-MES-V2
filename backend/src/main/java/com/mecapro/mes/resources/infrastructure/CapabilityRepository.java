@@ -12,5 +12,6 @@ import java.util.UUID;
 public interface CapabilityRepository extends JpaRepository<Capability, UUID> {
     Optional<Capability> findByCode(String code);
     List<Capability> findByIdIn(Collection<UUID> ids);
+    @org.springframework.data.jpa.repository.Query(value = "SELECT * FROM app.capabilities ORDER BY code COLLATE \"C\" ASC", nativeQuery = true)
     List<Capability> findAllByOrderByCodeAsc();
 }

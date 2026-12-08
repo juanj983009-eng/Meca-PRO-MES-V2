@@ -200,6 +200,7 @@ class MachineTransferIT extends PostgresContainerBase {
     }
 
     @Test
+    @org.springframework.transaction.annotation.Transactional
     @DisplayName("Valid machine transfer closes previous assignment, keeps DeviceAssignment/OperationSchedule, and writes AuditLog without reason")
     void validMachineTransferSucceeds() throws Exception {
         SessionHolder session = login("admin.demo");

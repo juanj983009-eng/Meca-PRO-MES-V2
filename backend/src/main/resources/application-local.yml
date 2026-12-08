@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:mecapro}
+    username: ${DB_USER:mecapro}
+    password: ${DB_PASSWORD:mecapro_local}

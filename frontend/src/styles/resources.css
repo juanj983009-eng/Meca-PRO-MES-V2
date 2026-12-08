@@ -1,0 +1,2072 @@
+/* ==========================================================================
+   Meca-PRO MES V2 — Resources & Equipment View Styles
+   Scoped strictly to .meca-resources-* (celeste, azul grisáceo, carbón y lima)
+   ========================================================================== */
+
+/* --- Page Canvas Overrides --- */
+.meca-app:has(.meca-resources-workspace),
+.meca-app-main:has(.meca-resources-workspace) {
+  background: #edf5fa;
+  font-family: 'Manrope', var(--font-sans);
+  color: #182226;
+}
+
+.meca-app-main:has(.meca-resources-workspace) {
+  padding-top: 16px;
+}
+
+.meca-resources-workspace {
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 0 36px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* --- Header & Charcoal Pill Tabs --- */
+.meca-resources-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #eaf2f7;
+  border: 1px solid #d1e1eb;
+  border-radius: 18px;
+  padding: 14px 20px;
+}
+
+.meca-resources-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.meca-resources-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.meca-resources-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #465e69;
+}
+
+.meca-resources-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d5f73b;
+  border: 1px solid #9db81e;
+  flex-shrink: 0;
+}
+
+.meca-resources-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #152024;
+}
+
+.meca-resources-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #4f6671;
+}
+
+.meca-resources-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background-color: #182226;
+  border-radius: 13px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.meca-resources-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #d6e2e8;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.meca-resources-tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.meca-resources-tab-btn--active {
+  background-color: #d5f73b;
+  color: #182226;
+  font-weight: 750;
+}
+
+.meca-resources-tab-btn--active:hover {
+  background-color: #d5f73b;
+  color: #182226;
+}
+
+.meca-resources-tab-btn:focus-visible {
+  outline: 2px solid #d5f73b;
+  outline-offset: 1px;
+}
+
+.meca-resources-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #f4f9fc;
+}
+
+.meca-resources-tab-btn--active .meca-resources-tab-count {
+  background-color: #182226;
+  color: #d5f73b;
+}
+
+/* --- Toolbar & Filters --- */
+.meca-resources-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  background-color: #eaf2f7;
+  border: 1px solid #d1e1eb;
+  border-radius: 16px;
+  padding: 11px 14px;
+}
+
+.meca-resources-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.meca-resources-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 400px;
+  min-width: 200px;
+}
+
+.meca-resources-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #536e7a;
+  pointer-events: none;
+}
+
+.meca-resources-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  min-height: 38px;
+  padding: 7px 12px 7px 34px;
+  border-radius: 10px;
+  border: 1px solid #bdd0dc;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.meca-resources-search-input:hover:not(:disabled) {
+  border-color: #92b0c1;
+  background-color: #fafdff;
+}
+
+.meca-resources-search-input:focus,
+.meca-resources-search-input:focus-visible {
+  outline: none;
+  border-color: #182226;
+  box-shadow: 0 0 0 3px rgba(199, 234, 70, 0.42);
+  background-color: #ffffff;
+}
+
+.meca-resources-search-input:disabled {
+  background-color: #eef4f8;
+  color: #637985;
+  border-color: #d1e1eb;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.meca-resources-filters .meca-ctrl-wrap {
+  flex: 0 1 220px;
+  width: auto;
+  min-width: 185px;
+  max-width: 240px;
+}
+
+.meca-resources-filters .meca-ctrl-trigger {
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #bdd0dc;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.meca-resources-filter-select {
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #bdd0dc;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.meca-resources-summary {
+  margin-left: auto;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #4f6671;
+  white-space: nowrap;
+}
+
+/* --- Create Machine Form Card --- */
+.meca-resources-form-card {
+  background-color: #f4f9fc;
+  border: 1px solid #d1e1eb;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.meca-resources-input,
+.meca-resources-select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #c7d9e5;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.meca-resources-input:focus,
+.meca-resources-select:focus {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+/* --- Table Card & Table Layout --- */
+.meca-resources-table-card {
+  background-color: #f7fbfd;
+  border-radius: 16px;
+  border: 1px solid #d1e1eb;
+  overflow: hidden;
+}
+
+.meca-resources-table-wrap {
+  overflow-x: auto;
+}
+
+.meca-resources-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.meca-resources-table thead tr {
+  background-color: #dceaf3;
+  border-bottom: 1px solid #c7d9e5;
+}
+
+.meca-resources-table th {
+  padding: 9px 12px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #2c414b;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meca-resources-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e1edf4;
+  color: #2c414b;
+  vertical-align: middle;
+}
+
+.meca-resources-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.meca-resources-table tbody tr:nth-child(odd) td {
+  background-color: #f7fbfd;
+}
+
+.meca-resources-table tbody tr:nth-child(even) td {
+  background-color: #edf5fa;
+}
+
+.meca-resources-table tbody tr:hover td {
+  background-color: #e2eef6;
+}
+
+/* --- Technical Codes, Names & Pills --- */
+.meca-tech-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: #152024;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.meca-resources-name {
+  font-weight: 650;
+  color: #152024;
+  min-width: 160px;
+}
+
+.meca-resources-device-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 185px;
+}
+
+.meca-resources-device-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #536e7a;
+}
+
+.meca-resources-station-cell {
+  min-width: 175px;
+}
+
+.meca-resource-secondary {
+  color: #4f6671;
+  font-size: 0.81rem;
+}
+
+.meca-resource-empty-val {
+  color: #5d7480;
+  font-size: 0.8rem;
+}
+
+.meca-resources-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.meca-resources-pill--ok {
+  background-color: #e8f7df;
+  color: #1f4e1c;
+  border-color: #b7dea0;
+}
+
+.meca-resources-pill--info {
+  background-color: #e3f2fd;
+  color: #155a8a;
+  border-color: #b6d8f2;
+}
+
+.meca-resources-pill--warning {
+  background-color: #fff6e5;
+  color: #9a5b08;
+  border-color: #ecd09c;
+}
+
+.meca-resources-pill--danger {
+  background-color: #fef1f1;
+  color: #b42318;
+  border-color: #f5b8b8;
+}
+
+.meca-resources-pill--muted {
+  background-color: #eef3f6;
+  color: #536e7a;
+  border-color: #d2dfe7;
+}
+
+/* --- Action Controls --- */
+.meca-resource-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.meca-btn-resource-action {
+  min-height: 30px;
+  padding: 0 11px;
+  font-size: 0.77rem;
+  font-weight: 650;
+  font-family: 'Manrope', var(--font-sans);
+  border-radius: 8px;
+  border: 1px solid #c7d9e5;
+  background-color: #f4f9fc;
+  color: #22353d;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.meca-btn-resource-action:hover:not(:disabled) {
+  background-color: #dceaf3;
+  color: #152024;
+  border-color: #b7cede;
+}
+
+.meca-btn-resource-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.meca-btn-resource-action:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 2px;
+}
+
+.meca-btn-resource-action--primary {
+  background-color: #d5f73b;
+  color: #182226;
+  border-color: #bede28;
+  font-weight: 750;
+}
+
+.meca-btn-resource-action--primary:hover:not(:disabled) {
+  background-color: #c7ea2c;
+  border-color: #b1d31f;
+}
+
+.meca-btn-resource-action--success {
+  background-color: #e8f7df;
+  color: #1f4e1c;
+  border-color: #b7dea0;
+}
+
+.meca-btn-resource-action--success:hover:not(:disabled) {
+  background-color: #d7f0c9;
+}
+
+.meca-btn-resource-action--warning {
+  background-color: #fff6e5;
+  color: #9a5b08;
+  border-color: #ecd09c;
+}
+
+.meca-btn-resource-action--warning:hover:not(:disabled) {
+  background-color: #fdecc8;
+}
+
+.meca-btn-resource-action--danger {
+  background-color: #fef1f1;
+  color: #b42318;
+  border-color: #f5b8b8;
+}
+
+.meca-btn-resource-action--danger:hover:not(:disabled) {
+  background-color: #fde3e3;
+}
+
+/* --- Capabilities Panel & Banners --- */
+.meca-resources-caps-panel {
+  padding: 16px 18px;
+  background-color: #eef5fa;
+  border-top: 1px solid #d1e1eb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meca-resources-feedback {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #e8f7df;
+  border: 1px solid #b7dea0;
+  color: #1f4e1c;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.meca-resources-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 20px;
+  background-color: #f4f9fc;
+  border: 1px dashed #c5d9e6;
+  border-radius: 16px;
+  color: #4f6671;
+}
+
+.meca-resources-empty-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 750;
+  color: #152024;
+}
+
+.meca-resources-empty-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #4f6671;
+}
+
+.meca-resources-error-state {
+  padding: 14px 16px;
+  background-color: #fef1f1;
+  border: 1px solid #f5b8b8;
+  border-radius: 14px;
+  color: #b42318;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meca-resources-error-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.meca-resources-error-msg {
+  margin: 0;
+  font-size: 0.83rem;
+}
+
+/* --- Pagination --- */
+.meca-resources-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #eaf2f7;
+  border-top: 1px solid #d1e1eb;
+}
+
+.meca-resources-pagination-info {
+  font-size: 0.8rem;
+  color: #4f6671;
+}
+
+.meca-resources-pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .meca-resources-header,
+  .meca-resources-toolbar,
+  .meca-resources-form-card {
+    padding: 12px 14px;
+  }
+
+  .meca-resources-filters {
+    flex: 1 1 100%;
+  }
+
+  .meca-resources-search-wrap {
+    flex: 1 1 220px;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .meca-resources-filters .meca-ctrl-wrap {
+    flex: 0 1 220px;
+    min-width: 170px;
+    max-width: none;
+  }
+
+  .meca-resources-summary {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .meca-resources-search-wrap,
+  .meca-resources-filters .meca-ctrl-wrap {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .meca-resources-summary {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+/* =========================================================================
+   Machine History Modal (.meca-mhm-*)
+   ========================================================================= */
+
+.meca-mhm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(24, 34, 38, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.meca-mhm-dialog {
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-mhm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 16px;
+  background: linear-gradient(180deg, #eef4f8 0%, #f8fbfe 100%);
+  border-bottom: 1px solid #d8e4ec;
+}
+
+.meca-mhm-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.meca-mhm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meca-mhm-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #b7d624;
+  flex-shrink: 0;
+}
+
+.meca-mhm-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1c262a;
+}
+
+.meca-mhm-machine-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meca-mhm-machine-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: #222d31;
+  color: #f4f9fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.meca-mhm-machine-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #364952;
+  word-break: break-word;
+}
+
+.meca-mhm-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #e4eef5;
+  border: 1px solid #c9dae6;
+  color: #3a505a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meca-mhm-close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid #cad9e4;
+  background-color: #ffffff;
+  color: #364952;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.meca-mhm-close-icon:hover {
+  background-color: #e7f0f6;
+  border-color: #9cb4c5;
+  color: #1c262a;
+}
+
+.meca-mhm-close-icon:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-mhm-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 18px 22px;
+  background-color: #f8fbfe;
+}
+
+.meca-mhm-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  background-color: #eef4f8;
+  border: 1px solid #d5e2eb;
+  color: #364952;
+  font-size: 0.9rem;
+}
+
+.meca-mhm-state-box--error {
+  background-color: #fdf3f2;
+  border-color: #ecc9c5;
+  color: #8b2b24;
+}
+
+.meca-mhm-state-title {
+  margin: 0;
+  font-weight: 600;
+  color: inherit;
+}
+
+.meca-mhm-state-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4f6671;
+}
+
+.meca-mhm-state-box--error .meca-mhm-state-desc {
+  color: #7c302a;
+}
+
+.meca-mhm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d5e2eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.meca-mhm-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.meca-mhm-table thead th {
+  padding: 11px 14px;
+  background-color: #222d31;
+  color: #eff6fa;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-bottom: 1px solid #1a2326;
+}
+
+.meca-mhm-table tbody tr {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4eef4;
+  transition: background-color 0.12s ease;
+}
+
+.meca-mhm-table tbody tr:nth-child(even) {
+  background-color: #f2f7fb;
+}
+
+.meca-mhm-table tbody tr:hover {
+  background-color: #e9f2f8;
+}
+
+.meca-mhm-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.meca-mhm-table tbody td {
+  padding: 11px 14px;
+  vertical-align: top;
+  color: #222d31;
+}
+
+.meca-mhm-station {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meca-mhm-station-name {
+  font-weight: 600;
+  color: #1c262a;
+}
+
+.meca-mhm-station-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #546c77;
+}
+
+.meca-mhm-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #364952;
+}
+
+.meca-mhm-vigente-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #ecf8b4;
+  border: 1px solid #c3dc46;
+  color: #2d3a04;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meca-mhm-vigente-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #6f8d08;
+}
+
+.meca-mhm-reason {
+  color: #2d3d44;
+  line-height: 1.4;
+  max-width: 240px;
+  word-break: break-word;
+}
+
+.meca-mhm-actor {
+  white-space: nowrap;
+  font-weight: 500;
+  color: #364952;
+}
+
+.meca-mhm-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 4px 0;
+}
+
+.meca-mhm-pagination-info {
+  font-size: 0.8rem;
+  color: #4f6671;
+}
+
+.meca-mhm-pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meca-mhm-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cad9e4;
+  background-color: #ffffff;
+  color: #222d31;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.meca-mhm-page-btn:hover:not(:disabled) {
+  background-color: #e7f0f6;
+  border-color: #9cb4c5;
+}
+
+.meca-mhm-page-btn:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-mhm-page-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.meca-mhm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  background-color: #eef4f8;
+  border-top: 1px solid #d8e4ec;
+}
+
+.meca-mhm-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #222d31;
+  background-color: #222d31;
+  color: #f4f9fc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.meca-mhm-close-btn:hover {
+  background-color: #324147;
+  border-color: #324147;
+}
+
+.meca-mhm-close-btn:focus-visible {
+  outline: 2px solid #b7d624;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .meca-mhm-backdrop {
+    padding: 12px;
+  }
+
+  .meca-mhm-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+
+  .meca-mhm-header {
+    padding: 14px 16px;
+  }
+
+  .meca-mhm-body {
+    padding: 14px 16px;
+  }
+
+  .meca-mhm-footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .meca-mhm-backdrop {
+    padding: 8px;
+  }
+
+  .meca-mhm-title {
+    font-size: 1rem;
+  }
+
+  .meca-mhm-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-mhm-pagination-actions {
+    justify-content: flex-end;
+  }
+
+  .meca-mhm-close-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================================
+   Transfer Machine Modal (.meca-tmm-*)
+   ========================================================================= */
+
+.meca-tmm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(24, 34, 38, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.meca-tmm-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-tmm-form-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.meca-tmm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 16px;
+  background: linear-gradient(180deg, #eef4f8 0%, #f8fbfe 100%);
+  border-bottom: 1px solid #d8e4ec;
+}
+
+.meca-tmm-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.meca-tmm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meca-tmm-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #b7d624;
+  flex-shrink: 0;
+}
+
+.meca-tmm-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1c262a;
+}
+
+.meca-tmm-machine-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meca-tmm-machine-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: #222d31;
+  color: #f4f9fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.meca-tmm-machine-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #364952;
+  word-break: break-word;
+}
+
+.meca-tmm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #e4eef5;
+  border: 1px solid #c9dae6;
+  color: #364952;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meca-tmm-close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid #cad9e4;
+  background-color: #ffffff;
+  color: #364952;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.meca-tmm-close-icon:hover:not(:disabled) {
+  background-color: #e7f0f6;
+  border-color: #9cb4c5;
+  color: #1c262a;
+}
+
+.meca-tmm-close-icon:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-tmm-close-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meca-tmm-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #f8fbfe;
+}
+
+.meca-tmm-route-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.meca-tmm-route-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d5e2eb;
+  background-color: #eef4f8;
+}
+
+.meca-tmm-route-card--target {
+  background-color: #ffffff;
+  border-color: #bfd1df;
+}
+
+.meca-tmm-route-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #546c77;
+  padding: 0 2px;
+}
+
+.meca-tmm-card-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-tmm-card-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4f6671;
+}
+
+.meca-tmm-required-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #364952;
+  background-color: #ecf8b4;
+  border: 1px solid #c9df57;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.meca-tmm-origin-code {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1c262a;
+}
+
+.meca-tmm-origin-meta {
+  font-size: 0.8rem;
+  color: #4f6671;
+}
+
+.meca-tmm-select,
+.meca-tmm-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #c2d3df;
+  background-color: #ffffff;
+  color: #1c262a;
+  font-family: inherit;
+  font-size: 0.88rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.meca-tmm-select {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.meca-tmm-textarea {
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 76px;
+  line-height: 1.45;
+}
+
+.meca-tmm-select:focus-visible,
+.meca-tmm-textarea:focus-visible {
+  outline: none;
+  border-color: #222d31;
+  box-shadow: 0 0 0 3px rgba(183, 214, 36, 0.35);
+}
+
+.meca-tmm-select:disabled,
+.meca-tmm-textarea:disabled {
+  background-color: #eef4f8;
+  color: #6b808a;
+  cursor: not-allowed;
+}
+
+.meca-tmm-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #fdf3f2;
+  border: 1px solid #e7beb9;
+  color: #84261f;
+}
+
+.meca-tmm-error-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b4362c;
+}
+
+.meca-tmm-error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meca-tmm-error-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #7c241d;
+}
+
+.meca-tmm-error-message {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #6b241e;
+  word-break: break-word;
+}
+
+.meca-tmm-impact-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #eef4f8;
+  border: 1px solid #d5e2eb;
+  color: #364952;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.meca-tmm-impact-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #cfe0ec;
+}
+
+.meca-tmm-impact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-tmm-impact-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1c262a;
+}
+
+.meca-tmm-impact-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: #fdf8e8;
+  border: 1px solid #ebd794;
+  color: #5c4508;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.meca-tmm-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meca-tmm-impact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: #f2f7fb;
+  border: 1px solid #e1ecf3;
+}
+
+.meca-tmm-impact-item-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #4f6671;
+}
+
+.meca-tmm-impact-item-value {
+  font-size: 0.84rem;
+  color: #1c262a;
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+.meca-tmm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meca-tmm-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-tmm-field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1c262a;
+}
+
+.meca-tmm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background-color: #eef4f8;
+  border-top: 1px solid #d8e4ec;
+}
+
+.meca-tmm-footer-hint {
+  font-size: 0.78rem;
+  color: #4f6671;
+}
+
+.meca-tmm-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.meca-tmm-btn-cancel,
+.meca-tmm-btn-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.meca-tmm-btn-cancel {
+  border: 1px solid #cad9e4;
+  background-color: #ffffff;
+  color: #222d31;
+}
+
+.meca-tmm-btn-cancel:hover:not(:disabled) {
+  background-color: #e7f0f6;
+  border-color: #9cb4c5;
+}
+
+.meca-tmm-btn-cancel:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-tmm-btn-confirm {
+  border: 1px solid #a9c719;
+  background-color: #c7e52e;
+  color: #1c262a;
+}
+
+.meca-tmm-btn-confirm:hover:not(:disabled) {
+  background-color: #b7d624;
+  border-color: #95b211;
+}
+
+.meca-tmm-btn-confirm:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-tmm-btn-cancel:disabled,
+.meca-tmm-btn-confirm:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .meca-tmm-backdrop {
+    padding: 12px;
+  }
+
+  .meca-tmm-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+
+  .meca-tmm-header {
+    padding: 14px 16px;
+  }
+
+  .meca-tmm-body {
+    padding: 14px 16px;
+  }
+
+  .meca-tmm-route-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .meca-tmm-route-arrow {
+    transform: rotate(90deg);
+    padding: 0;
+  }
+
+  .meca-tmm-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meca-tmm-footer {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-tmm-footer-actions {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 540px) {
+  .meca-tmm-backdrop {
+    padding: 8px;
+  }
+
+  .meca-tmm-title {
+    font-size: 1rem;
+  }
+
+  .meca-tmm-footer-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .meca-tmm-btn-cancel,
+  .meca-tmm-btn-confirm {
+    width: 100%;
+  }
+}
+
+/* =========================================================================
+   Machine Capabilities Modal (.meca-mcm-*)
+   ========================================================================= */
+
+.meca-mcm-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-mcm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.meca-mcm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid #cfe0ec;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.meca-mcm-item:hover {
+  background-color: #f2f7fb;
+  border-color: #9cb4c5;
+}
+
+.meca-mcm-item--selected {
+  background-color: #f6fbe0;
+  border-color: #a9c719;
+}
+
+.meca-mcm-item--selected:hover {
+  background-color: #eff8cb;
+  border-color: #95b211;
+}
+
+.meca-mcm-checkbox {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: #222d31;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.meca-mcm-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meca-mcm-item-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1c262a;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.meca-mcm-item-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: #4f6671;
+}
+
+.meca-mcm-item-desc {
+  font-size: 0.78rem;
+  color: #546c77;
+  line-height: 1.35;
+}
+
+.meca-mcm-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #4f6671;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .meca-mcm-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+
+  .meca-mcm-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   Create Machine Modal (.meca-cmm-*)
+   ========================================================================= */
+
+.meca-cmm-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-cmm-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #4f6671;
+  line-height: 1.35;
+}
+
+.meca-cmm-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #eef4f8;
+  border: 1px solid #d5e2eb;
+}
+
+.meca-cmm-group--optional {
+  background-color: #ffffff;
+}
+
+.meca-cmm-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-cmm-group-title {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #465d68;
+}
+
+.meca-cmm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.meca-cmm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.meca-cmm-field--full {
+  grid-column: 1 / -1;
+}
+
+.meca-cmm-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1c262a;
+}
+
+.meca-cmm-required {
+  color: #6f8d08;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.meca-cmm-input,
+.meca-cmm-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #c2d3df;
+  background-color: #ffffff;
+  color: #1c262a;
+  font-family: inherit;
+  font-size: 0.86rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.meca-cmm-input:focus-visible,
+.meca-cmm-select:focus-visible {
+  outline: none;
+  border-color: #222d31;
+  box-shadow: 0 0 0 3px rgba(183, 214, 36, 0.35);
+}
+
+.meca-cmm-input:disabled,
+.meca-cmm-select:disabled {
+  background-color: #eef4f8;
+  color: #6b808a;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .meca-cmm-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+
+  .meca-cmm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .meca-cmm-dialog {
+    max-height: calc(100vh - 16px);
+  }
+}
+
+/* =========================================================================
+   Assign Device Modal (.meca-adm-*) & Device Token Modal (.meca-dtm-*)
+   ========================================================================= */
+
+.meca-adm-dialog {
+  width: 100%;
+  max-width: 660px;
+  max-height: min(92vh, 800px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-adm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meca-adm-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.meca-adm-search-icon {
+  position: absolute;
+  left: 11px;
+  color: #546c77;
+  pointer-events: none;
+}
+
+.meca-adm-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #c2d3df;
+  background-color: #ffffff;
+  color: #1c262a;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.meca-adm-search-input:focus-visible {
+  outline: none;
+  border-color: #222d31;
+  box-shadow: 0 0 0 3px rgba(183, 214, 36, 0.35);
+}
+
+.meca-adm-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #4f6671;
+  line-height: 1.35;
+}
+
+.meca-dtm-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: min(92vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fbfe;
+  border: 1px solid #d5e2eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(18, 28, 33, 0.22);
+  overflow: hidden;
+  color: #222d31;
+}
+
+.meca-dtm-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #fdf8eb;
+  border: 1px solid #ebd794;
+  color: #5c4508;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.meca-dtm-warning-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #9b680a;
+}
+
+.meca-dtm-token-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meca-dtm-token-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meca-dtm-token-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1c262a;
+}
+
+.meca-dtm-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #cad9e4;
+  background-color: #ffffff;
+  color: #222d31;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.meca-dtm-copy-btn:hover {
+  background-color: #e7f0f6;
+  border-color: #9cb4c5;
+}
+
+.meca-dtm-copy-btn:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-dtm-copy-btn--copied {
+  background-color: #ecf8b4;
+  border-color: #b7d624;
+  color: #2d3a04;
+}
+
+.meca-dtm-token-box {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: #222d31;
+  border: 1px solid #182226;
+  color: #f4f9fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  word-break: break-all;
+  user-select: all;
+}
+
+@media (max-width: 768px) {
+  .meca-adm-dialog,
+  .meca-dtm-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+}

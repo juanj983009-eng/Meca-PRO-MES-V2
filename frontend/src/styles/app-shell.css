@@ -1,0 +1,1035 @@
+/* ==========================================================================
+   Meca-PRO MES V2 — App Shell Styles (DESIGN.md)
+   Header, Navigation, Layout & Surfaces
+   ========================================================================== */
+
+/* --- App Shell Container --- */
+.meca-app {
+  min-height: 100vh;
+  background-color: var(--color-brand-sand);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+.meca-app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--space-6);
+  min-height: 56px;
+  background-color: var(--color-brand-cyprus);
+  color: var(--color-surface-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.meca-header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.meca-header-logo-icon {
+  color: var(--color-brand-mantis);
+}
+
+.meca-header-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--color-surface-white);
+}
+
+/* Header Center Context */
+.meca-header-context {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 240px;
+}
+
+/* Scope Selector in Header */
+.meca-header-context .scope-selector,
+.meca-header-context .scope-selector-single,
+.meca-header-context .scope-selector-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-label);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.meca-header-context label {
+  font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.meca-header-context select {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-surface-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-button);
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-label);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.meca-header-context select:focus-visible {
+  border-color: var(--color-brand-mantis);
+  outline: 2px solid var(--color-brand-mantis);
+  outline-offset: 1px;
+}
+
+.meca-header-context select option {
+  background-color: var(--color-surface-white);
+  color: var(--color-text-primary);
+}
+
+/* Header User Section */
+.meca-header-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.meca-header-user-info {
+  text-align: right;
+}
+
+.meca-header-user-name {
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-surface-white);
+}
+
+.meca-header-user-role {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.02em;
+}
+
+.meca-header-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height-base);
+  padding: 0 var(--space-3);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-surface-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-button);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.meca-header-logout:hover {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-surface-white);
+}
+
+@media (max-width: 480px) {
+  .meca-app-header {
+    padding: var(--space-4);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .meca-header-brand,
+  .meca-header-context,
+  .meca-header-user {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .meca-header-context {
+    min-width: 0;
+  }
+
+  .meca-header-user {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .meca-header-user-info {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* --- Horizontal Navigation --- */
+.meca-app-nav {
+  background-color: var(--color-brand-milky);
+  border-bottom: 1px solid var(--color-border-default);
+  padding: 0 var(--space-6);
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.meca-nav-item {
+  min-height: var(--control-height-base);
+  padding: 0 var(--space-4);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.meca-nav-item:hover {
+  color: var(--color-brand-cyprus);
+  background-color: rgba(0, 71, 65, 0.04);
+}
+
+.meca-nav-item--active {
+  color: var(--color-brand-cyprus);
+  font-weight: var(--font-weight-semibold);
+  border-bottom: 2px solid var(--color-brand-cyprus);
+  background-color: rgba(0, 71, 65, 0.05);
+}
+
+/* Navigation shell: a light industrial-blue surface and a high-contrast rail. */
+.meca-app-header {
+  display: block;
+  padding: 0 24px 16px;
+  background: #dceaf7;
+  color: #18252b;
+  border-bottom: 1px solid #c6d7e5;
+  font-family: 'Manrope', 'IBM Plex Sans', sans-serif;
+}
+
+.meca-app-header button,
+.meca-app-header select,
+.meca-app-header summary {
+  font-family: inherit;
+}
+
+.meca-header-topline {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.meca-header-brand {
+  gap: 10px;
+}
+.meca-header-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #d8fb36;
+  background: #202b2d;
+}
+.meca-header-title {
+  color: #202b2d;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.meca-header-title span {
+  font-weight: 400;
+}
+.meca-header-subtitle {
+  margin-top: 4px;
+  color: #5b7079;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.meca-header-context {
+  justify-content: flex-end;
+  min-width: 0;
+}
+.meca-header-context .scope-selector,
+.meca-header-context .scope-selector-single,
+.meca-header-context .scope-selector-empty {
+  color: #334c56;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #c5d8e5;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.meca-header-context label {
+  color: #526b75;
+}
+.meca-header-context select {
+  color: #20353d;
+  background: #fff;
+  border-color: #bdd0db;
+}
+.meca-header-user {
+  gap: 12px;
+}
+.meca-header-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid #bed0dc;
+  border-radius: 50%;
+  background: #cbdde9;
+  color: #28424b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.meca-header-user-name {
+  color: #1d3139;
+}
+.meca-header-user-role {
+  color: #627983;
+  font-size: 0.68rem;
+}
+.meca-header-logout {
+  color: #263c44;
+  background: transparent;
+  border-color: #b6cbd9;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  justify-content: center;
+  padding: 0;
+}
+.meca-header-logout:hover {
+  color: #fff;
+  background: #29383c;
+  border-color: #29383c;
+}
+.meca-app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  padding: 5px;
+  overflow: visible;
+  border: 0;
+  border-radius: 17px;
+  background: #253034;
+}
+.meca-nav-item {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 12px;
+  color: #d7e1e2;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.meca-nav-item:hover {
+  color: #fff;
+  background: #415053;
+}
+.meca-nav-item--active,
+.meca-nav-item--active:hover {
+  color: #1b2b22;
+  background: #d5f73b;
+  border: 0;
+  font-weight: 600;
+}
+.meca-nav-item:focus-visible,
+.meca-header-logout:focus-visible {
+  outline: 3px solid #4b7eab;
+  outline-offset: 2px;
+}
+.meca-mobile-nav-toggle {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .meca-app-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 82px;
+    padding: 12px 24px;
+  }
+  .meca-header-topline {
+    display: contents;
+  }
+  .meca-header-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .meca-app-nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    flex-wrap: nowrap;
+  }
+  .meca-header-context {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .meca-header-user {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .meca-nav-item {
+    padding-inline: 11px;
+  }
+}
+.meca-nav-more {
+  position: relative;
+}
+.meca-nav-more-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  user-select: none;
+}
+.meca-nav-more-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.meca-nav-more-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 228px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid #d0e1eb;
+  border-radius: 15px;
+  background: #f4f9fc;
+  box-shadow: 0 10px 24px rgba(27, 46, 54, 0.11);
+}
+.meca-nav-more-menu[hidden] {
+  display: none;
+}
+.meca-nav-more-group {
+  display: grid;
+  gap: 2px;
+}
+.meca-nav-more-heading {
+  padding: 6px 10px 4px;
+  color: #5b7682;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.meca-nav-more-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #dfeaf0;
+}
+.meca-nav-more-menu .meca-nav-more-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #243942;
+  text-align: left;
+}
+.meca-nav-more-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;
+  color: #53707c;
+}
+.meca-nav-more-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meca-nav-more-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bdf135;
+  color: #1a2b1f;
+  flex-shrink: 0;
+}
+.meca-nav-more-menu .meca-nav-more-item:hover {
+  background: #e5f0f6;
+  color: #192b32;
+}
+.meca-nav-more-menu .meca-nav-more-item:hover .meca-nav-more-icon {
+  color: #243942;
+}
+.meca-nav-more-menu .meca-nav-item--active,
+.meca-nav-more-menu .meca-nav-item--active:hover {
+  background: #eaf9b8;
+  border-color: #b7de34;
+  color: #1a2b1f;
+  font-weight: 600;
+}
+.meca-nav-more-menu .meca-nav-item--active .meca-nav-more-icon {
+  color: #2f4d13;
+}
+@media (max-width: 700px) {
+  .meca-app-header {
+    padding: 12px 16px 14px;
+    text-align: left;
+  }
+  .meca-header-topline {
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 0;
+  }
+  .meca-header-brand {
+    width: auto;
+    justify-content: flex-start;
+    flex: 1;
+  }
+  .meca-header-context {
+    order: 3;
+    width: 100%;
+    flex: auto;
+    justify-content: flex-start;
+  }
+  .meca-header-user {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .meca-header-user-info {
+    width: auto;
+    text-align: right;
+  }
+  .meca-header-logout span {
+    display: none;
+  }
+  .meca-header-logout {
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+  .meca-app-nav {
+    display: none;
+    margin-top: 12px;
+    width: 100%;
+  }
+  .meca-app-nav--open {
+    display: flex;
+  }
+  .meca-nav-more {
+    width: 100%;
+  }
+  .meca-nav-more-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .meca-nav-more-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 6px;
+    box-shadow: none;
+  }
+  .meca-mobile-nav-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 12px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #253034;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  .meca-mobile-nav-toggle:focus-visible {
+    outline: 3px solid #4b7eab;
+    outline-offset: 2px;
+  }
+}
+
+/* --- Main Layout Area --- */
+.meca-app-main {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6);
+  flex: 1;
+}
+
+/* --- Surface Cards --- */
+.meca-card {
+  background-color: var(--color-brand-milky);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-subtle);
+}
+
+.meca-card + .meca-card {
+  margin-top: var(--space-6);
+}
+
+/* --- Scope Banner on Dashboard --- */
+.meca-scope-banner {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-nav);
+}
+
+.meca-scope-banner--active {
+  background-color: rgba(0, 71, 65, 0.06);
+  border: 1px solid rgba(0, 71, 65, 0.2);
+  color: var(--color-brand-cyprus);
+}
+
+.meca-scope-banner--empty {
+  background-color: rgba(215, 139, 33, 0.12);
+  border: 1px solid rgba(215, 139, 33, 0.3);
+  color: var(--color-warning);
+}
+
+/* --- Loading Screen --- */
+.meca-loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  background-color: var(--color-brand-sand);
+}
+
+/* --- Login Layout & Card (DESIGN.md) --- */
+.meca-login-layout {
+  min-height: 100vh;
+  background-color: var(--color-brand-sand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.meca-login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.meca-login-brand {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.meca-login-brand-title {
+  margin: 0;
+  color: var(--color-brand-cyprus);
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.meca-login-brand-subtitle {
+  margin: var(--space-1) 0 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.01em;
+}
+
+.meca-login-card {
+  width: 100%;
+  background-color: var(--color-brand-milky);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-subtle);
+}
+
+.meca-login-title {
+  margin: 0 0 var(--space-6) 0;
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-cyprus);
+  text-align: center;
+}
+
+.meca-login-error {
+  background-color: rgba(200, 60, 60, 0.1);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-label);
+  margin-bottom: var(--space-5);
+  font-weight: var(--font-weight-medium);
+}
+
+.meca-login-field {
+  margin-bottom: var(--space-4);
+}
+
+.meca-login-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.meca-login-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-input);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.meca-login-input:focus {
+  border-color: var(--color-brand-cyprus);
+  box-shadow: 0 0 0 2px rgba(0, 71, 65, 0.15);
+}
+
+.meca-login-submit {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-4);
+  background-color: var(--color-brand-cyprus);
+  color: var(--color-surface-white);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    opacity var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.meca-login-submit:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.meca-login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Meca-PRO access and session loading */
+.meca-login-layout,
+.meca-loading-screen {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #d8eaf8 0%,
+    #eaf3f9 48%,
+    #f4f9fc 100%
+  );
+  font-family: 'Manrope', var(--font-sans);
+}
+.meca-login-wrapper {
+  max-width: 450px;
+  align-items: stretch;
+}
+.meca-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  margin: 0 0 22px 2px;
+}
+.meca-login-brand-icon,
+.meca-loading-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #d8f739;
+  background: #1d2c32;
+}
+.meca-login-brand-title {
+  color: #1d2c32;
+  font-size: 1.27rem;
+  line-height: 1.2;
+}
+.meca-login-brand-title span {
+  font-weight: 500;
+}
+.meca-login-brand-subtitle {
+  color: #5d7785;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.meca-login-card {
+  background: #f7fbfd;
+  border: 1px solid #cbdfe9;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 18px 45px #27495512;
+}
+.meca-login-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 11px;
+  color: #577584;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+.meca-login-eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #acd82d;
+}
+.meca-login-title {
+  margin: 0;
+  color: #1d2c32;
+  text-align: left;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.meca-login-intro {
+  margin: 8px 0 25px;
+  color: #597480;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.meca-login-label {
+  color: #314d59;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.meca-login-field {
+  margin-bottom: 17px;
+}
+.meca-login-input-wrap {
+  position: relative;
+}
+.meca-login-input-wrap > svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #718d9b;
+  pointer-events: none;
+}
+.meca-login-input {
+  min-height: 46px;
+  padding-left: 41px;
+  border-color: #c5dce8;
+  border-radius: 10px;
+  background: #fff;
+}
+.meca-login-input:focus {
+  border-color: #608ba0;
+  box-shadow: 0 0 0 3px #bddbe966;
+}
+.meca-login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  border-radius: 10px;
+  background: #d5f73b;
+  color: #1d2c32;
+}
+.meca-login-submit:hover:not(:disabled) {
+  background: #c6ed2d;
+  filter: none;
+}
+.meca-login-submit:disabled {
+  opacity: 0.55;
+}
+.meca-login-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 21px;
+  padding-top: 18px;
+  border-top: 1px solid #dceaf1;
+  color: #6c8793;
+  font-size: 0.7rem;
+}
+.meca-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #5c7784;
+  text-align: center;
+}
+.meca-loading-mark {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.meca-loading-brand {
+  color: #1d2c32;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.meca-loading-brand small {
+  color: #65818e;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.meca-loading-card p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.meca-loading-card .meca-loading-explanation {
+  max-width: 330px;
+  line-height: 1.5;
+}
+.meca-loading-retry {
+  border: 1px solid #b5d0dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2c32;
+  padding: 9px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+.meca-loading-retry:hover {
+  border-color: #94be22;
+  background: #f5fadf;
+}
+.meca-loading-spinner {
+  width: 28px;
+  height: 28px;
+  margin-top: 5px;
+  border: 3px solid #c8dfe9;
+  border-top-color: #a9d52c;
+  border-radius: 50%;
+  animation: meca-session-spin 0.8s linear infinite;
+}
+@keyframes meca-session-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meca-loading-spinner {
+    animation: none;
+    border-top-color: #628b18;
+  }
+}
+@media (max-width: 480px) {
+  .meca-login-layout {
+    padding: 20px;
+  }
+  .meca-login-card {
+    padding: 23px;
+  }
+}
+
+.meca-module-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 180px;
+  padding: 30px 18px;
+  border: 1px solid #cfe1eb;
+  border-radius: 16px;
+  background: #edf5fa;
+  color: #405e6d;
+  text-align: center;
+  font-family: 'Manrope', var(--font-sans);
+}
+.meca-module-loading p {
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.meca-module-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #c6dce7;
+  border-top-color: #98c823;
+  border-radius: 50%;
+  animation: meca-session-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meca-module-loading-spinner {
+    animation: none;
+    border-top-color: #628b18;
+  }
+}
+
+/* Accessibility: visually hidden utility for screen readers & tests */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

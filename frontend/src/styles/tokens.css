@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Meca-PRO MES V2 — Design Tokens (DESIGN.md)
+   Canonical Design System Foundations
+   ========================================================================== */
+
+:root {
+  /* --- 3.1 Brand Colors --- */
+  --color-brand-cyprus: #004741;
+  --color-brand-sand: #f0ede4;
+  --color-brand-milky: #fffdf1;
+  --color-brand-mantis: #59c749;
+
+  /* --- 3.2 Neutrals & Text --- */
+  --color-text-primary: #15211f;
+  --color-text-secondary: #5f6b68;
+  --color-border-default: #d8d9d2;
+  --color-surface-muted: #f6f4ee;
+  --color-surface-white: #ffffff;
+
+  /* --- 3.3 Semantic Colors --- */
+  --color-active-production: #167d78;
+  --color-warning: #d78b21;
+  --color-danger: #c83c3c;
+  --color-info: #2f6f68;
+  --color-cancelled: #7a8582;
+
+  /* --- 4. Typography --- */
+  --font-sans:
+    'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  /* Typographic Scale */
+  --font-size-page-title: 1.75rem; /* 28px */
+  --font-size-section-title: 1.375rem; /* 22px */
+  --font-size-card-title: 1.125rem; /* 18px */
+  --font-size-body: 0.9375rem; /* 15px */
+  --font-size-label: 0.8125rem; /* 13px */
+  --font-size-nav: 0.875rem; /* 14px */
+  --font-size-button: 0.9375rem; /* 15px */
+  --font-size-tech-id: 0.9375rem; /* 15px */
+  --font-size-tech-val: 1.125rem; /* 18px */
+  --font-size-timer: 2.875rem; /* 46px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* --- 5. Spacing (4px base) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* --- 6. Radii --- */
+  --radius-button: 6px;
+  --radius-input: 8px;
+  --radius-card: 8px;
+  --radius-modal: 10px;
+  --radius-chip: 999px;
+
+  /* --- 7. Controls & Touch Targets --- */
+  --control-height-base: 44px;
+  --control-height-dominant: 48px;
+
+  /* --- 8. Elevation & Shadows --- */
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-dropdown:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-modal:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+
+  /* --- Transitions --- */
+  --transition-fast: 0.15s ease-in-out;
+}

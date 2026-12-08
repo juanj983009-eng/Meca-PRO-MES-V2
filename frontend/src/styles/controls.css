@@ -1,0 +1,571 @@
+/* ==========================================================================
+   Meca-PRO Unified Form Controls (Select, DatePicker, Native Date/Time)
+   Palette: celeste claro, azul grisáceo, carbón, lima accent
+   ========================================================================== */
+
+/* Unified closed-field baseline for any remaining native date/time/select */
+:where(
+    .meca-org-page,
+    .meca-identity-page,
+    .meca-res-page,
+    .meca-sig-page,
+    .meca-wh-page,
+    .meca-plan-page,
+    .meca-prod-page,
+    .meca-qual-page,
+    .meca-mnt-page,
+    .meca-cpm-dialog,
+    .meca-whm-dialog
+  )
+  :is(input[type='date'], input[type='datetime-local'], input[type='time']) {
+  color-scheme: light;
+  font-family: inherit;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid #bdd0dc;
+  background-color: #ffffff;
+  color: #152024;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+:where(
+    .meca-org-page,
+    .meca-identity-page,
+    .meca-res-page,
+    .meca-sig-page,
+    .meca-wh-page,
+    .meca-plan-page,
+    .meca-prod-page,
+    .meca-qual-page,
+    .meca-mnt-page,
+    .meca-cpm-dialog,
+    .meca-whm-dialog
+  )
+  :is(
+    input[type='date'],
+    input[type='datetime-local'],
+    input[type='time']
+  ):focus-visible {
+  outline: none;
+  border-color: #182226;
+  box-shadow: 0 0 0 3px rgba(199, 234, 70, 0.42);
+}
+
+/* --- MecaSelect & MecaDatePicker Wrapper --- */
+.meca-ctrl-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.meca-ctrl-native-proxy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+.meca-ctrl-trigger {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #bdd0dc;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.meca-ctrl-trigger--sm {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 0.81rem;
+  border-radius: 8px;
+}
+
+.meca-ctrl-trigger:hover:not(:disabled) {
+  border-color: #92b0c1;
+  background-color: #fafdff;
+}
+
+.meca-ctrl-trigger:focus-visible,
+.meca-ctrl-trigger[aria-expanded='true'] {
+  outline: none;
+  border-color: #182226;
+  box-shadow: 0 0 0 3px rgba(199, 234, 70, 0.42);
+}
+
+.meca-ctrl-trigger.has-error {
+  border-color: #d97772;
+  background-color: #fffafa;
+}
+
+.meca-ctrl-trigger:disabled {
+  background-color: #eef4f8;
+  color: #647882;
+  border-color: #cfdde6;
+  cursor: not-allowed;
+}
+
+.meca-ctrl-trigger-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meca-ctrl-trigger-text.is-placeholder {
+  color: #647882;
+}
+
+.meca-ctrl-trigger-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: #4f6671;
+}
+
+.meca-ctrl-chevron {
+  transition: transform 0.16s ease;
+}
+
+.meca-ctrl-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.meca-ctrl-clear-btn {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #4f6671;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.meca-ctrl-clear-btn:hover {
+  background-color: #e2eef6;
+  color: #152024;
+}
+
+.meca-ctrl-clear-btn:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+/* --- Popover Menu (Portal) --- */
+.meca-ctrl-popover {
+  position: fixed;
+  z-index: 2100;
+  background-color: #f7fbfd;
+  border: 1px solid #bdd0dc;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(21, 32, 36, 0.16);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+}
+
+.meca-ctrl-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.meca-ctrl-search-icon {
+  position: absolute;
+  left: 9px;
+  color: #5b7380;
+  pointer-events: none;
+}
+
+.meca-ctrl-search-input {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px 5px 29px;
+  border-radius: 8px;
+  border: 1px solid #c7d9e5;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: inherit;
+  font-size: 0.81rem;
+  box-sizing: border-box;
+}
+
+.meca-ctrl-search-input:focus {
+  outline: none;
+  border-color: #182226;
+  box-shadow: 0 0 0 2px rgba(199, 234, 70, 0.42);
+}
+
+.meca-ctrl-listbox {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #9cb4c3 #eef5fa;
+}
+
+.meca-ctrl-listbox::-webkit-scrollbar {
+  width: 6px;
+}
+
+.meca-ctrl-listbox::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.meca-ctrl-listbox::-webkit-scrollbar-thumb {
+  background-color: #9cb4c3;
+  border-radius: 999px;
+}
+
+.meca-ctrl-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.3;
+  color: #1c2b32;
+  cursor: pointer;
+  user-select: none;
+}
+
+.meca-ctrl-option.is-active {
+  background-color: #e3f0f8;
+}
+
+.meca-ctrl-option.is-selected {
+  background-color: #eef7d1;
+  color: #152024;
+  font-weight: 700;
+}
+
+.meca-ctrl-option.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meca-ctrl-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.meca-ctrl-option-desc {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: #536e7a;
+}
+
+.meca-ctrl-option-check {
+  color: #53700e;
+  flex-shrink: 0;
+}
+
+.meca-ctrl-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5a707a;
+}
+
+/* --- MecaDatePicker Calendar Popover --- */
+.meca-date-popover {
+  width: 288px;
+  max-width: calc(100vw - 16px);
+  padding: 10px;
+}
+
+.meca-date-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.meca-date-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #c7d9e5;
+  background-color: #ffffff;
+  color: #182226;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.meca-date-nav-btn:hover {
+  background-color: #e3f0f8;
+}
+
+.meca-date-nav-btn:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+.meca-date-month-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #152024;
+  text-transform: capitalize;
+}
+
+.meca-date-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #536e7a;
+  padding-top: 2px;
+}
+
+.meca-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.meca-date-day {
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #152024;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meca-date-day.is-outside {
+  color: #8aa0ac;
+}
+
+.meca-date-day:hover:not(:disabled) {
+  background-color: #e3f0f8;
+}
+
+.meca-date-day:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+.meca-date-day.is-today {
+  border-color: #8faab9;
+  font-weight: 700;
+}
+
+.meca-date-day.is-selected {
+  background-color: #c7ea46;
+  border-color: #93b521;
+  color: #152024;
+  font-weight: 800;
+}
+
+.meca-date-day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.meca-date-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #dce8f0;
+}
+
+.meca-date-foot-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #c7d9e5;
+  background-color: #ffffff;
+  color: #182226;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meca-date-foot-btn:hover {
+  background-color: #e3f0f8;
+}
+
+.meca-date-foot-btn:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+/* --- MecaDateTimePicker Time Bar --- */
+.meca-datetime-popover {
+  width: 306px;
+}
+
+.meca-datetime-timebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: #eaf2f7;
+  border: 1px solid #cddde8;
+}
+
+.meca-datetime-time-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #24363e;
+}
+
+.meca-datetime-spinners {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meca-datetime-spin-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background-color: #ffffff;
+  border: 1px solid #bdd0dc;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.meca-datetime-step-btn {
+  width: 24px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #24363e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.meca-datetime-step-btn:hover {
+  background-color: #e3f0f8;
+}
+
+.meca-datetime-step-btn:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+.meca-datetime-num-input {
+  width: 30px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #152024;
+  padding: 0;
+}
+
+.meca-datetime-num-input:focus-visible {
+  outline: 2px solid #182226;
+  border-radius: 4px;
+}
+
+.meca-datetime-colon {
+  font-weight: 800;
+  color: #24363e;
+}
+
+.meca-datetime-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meca-datetime-done-btn {
+  background-color: #182226;
+  border-color: #182226;
+  color: #f4f9fc;
+}
+
+.meca-datetime-done-btn:hover {
+  background-color: #25343a;
+}
+
+.meca-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meca-ctrl-trigger,
+  .meca-ctrl-chevron {
+    transition: none;
+  }
+}

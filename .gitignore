@@ -1,0 +1,68 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+
+# JavaScript dependencies, builds, caches and test output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Java builds and local Maven/Gradle caches
+target/
+build/
+.gradle/
+.mvn/repository/
+*.class
+*.hprof
+hs_err_pid*
+
+# Local logs, databases, backups and temporary files
+*.log
+*.log.*
+*.tmp
+*.bak
+*.swp
+*.swo
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor, operating system and documentation workspace files
+.idea/
+.vscode/
+*.iml
+*.suo
+.DS_Store
+Thumbs.db
+Desktop.ini
+.obsidian/
+
+# Tool-specific local state
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.github/modernize/
+.vercel/

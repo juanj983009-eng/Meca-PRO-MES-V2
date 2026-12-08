@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Meca-PRO MES V2 — Device Mode (Workshop Terminal) View Styles
+   Scoped strictly to .meca-device-* (celeste, azul grisáceo, carbón y lima)
+   ========================================================================== */
+
+/* --- Page Canvas Overrides --- */
+.meca-app:has(.meca-device-workspace),
+.meca-app-main:has(.meca-device-workspace) {
+  background: #edf5fa;
+  font-family: 'Manrope', var(--font-sans);
+  color: #182226;
+}
+
+.meca-app-main:has(.meca-device-workspace) {
+  padding-top: 16px;
+}
+
+.meca-device-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 36px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* --- Header --- */
+.meca-device-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #eaf2f7;
+  border: 1px solid #d1e1eb;
+  border-radius: 18px;
+  padding: 16px 20px;
+}
+
+.meca-device-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #465e69;
+}
+
+.meca-device-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d5f73b;
+  border: 1px solid #9db81e;
+  flex-shrink: 0;
+}
+
+.meca-device-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #152024;
+}
+
+.meca-device-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #4f6671;
+}
+
+/* --- Token Resolution Form Card --- */
+.meca-device-token-card {
+  background-color: #f4f9fc;
+  border-radius: 16px;
+  border: 1px solid #d1e1eb;
+  padding: 18px 20px;
+  max-width: 780px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.meca-device-token-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.meca-device-input-group {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.meca-device-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2c414b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.meca-device-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.meca-device-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 42px 0 12px;
+  border-radius: 10px;
+  border: 1px solid #c7d9e5;
+  background-color: #ffffff;
+  color: #152024;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.meca-device-input:focus {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+  border-color: #182226;
+}
+
+.meca-device-toggle-vis {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #4f6671;
+  cursor: pointer;
+}
+
+.meca-device-toggle-vis:hover {
+  background-color: #eaf2f7;
+  color: #152024;
+}
+
+.meca-device-toggle-vis:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+.meca-device-hint {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #4f6671;
+}
+
+.meca-device-btn-query {
+  min-height: 42px;
+  padding: 0 18px;
+  background-color: #d5f73b;
+  color: #182226;
+  border: 1px solid #bede28;
+  border-radius: 10px;
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 750;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.meca-device-btn-query:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.meca-device-btn-query:not(:disabled):hover {
+  background-color: #c7ea2c;
+  border-color: #b1d31f;
+}
+
+.meca-device-btn-query:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 2px;
+}
+
+/* --- Loading & Error States --- */
+.meca-device-loading-box {
+  padding: 20px;
+  background-color: #f4f9fc;
+  border: 1px solid #d1e1eb;
+  border-radius: 15px;
+  color: #2c414b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  max-width: 780px;
+}
+
+.meca-device-error-box {
+  padding: 16px 18px;
+  background-color: #fef1f1;
+  border: 1px solid #f5b8b8;
+  border-radius: 15px;
+  color: #b42318;
+  max-width: 780px;
+}
+
+.meca-device-error-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.meca-device-error-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* --- Unconfigured Banner --- */
+.meca-device-unconfigured-banner {
+  padding: 18px 20px;
+  background-color: #fff6e5;
+  border: 1px solid #ecd09c;
+  border-radius: 16px;
+  color: #2c414b;
+}
+
+.meca-device-unconfigured-title {
+  margin: 0 0 6px 0;
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: #9a5b08;
+}
+
+.meca-device-unconfigured-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4f6671;
+  line-height: 1.45;
+}
+
+.meca-device-unconfigured-meta {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #152024;
+}
+
+/* --- Hierarchy Card & Nodes --- */
+.meca-device-result-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meca-device-hierarchy-card,
+.meca-device-machine-card {
+  background-color: #f7fbfd;
+  border-radius: 16px;
+  border: 1px solid #d1e1eb;
+  padding: 18px 20px;
+}
+
+.meca-device-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meca-device-card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: #152024;
+}
+
+.meca-device-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.meca-device-pill--ok {
+  background-color: #e8f7df;
+  color: #1f4e1c;
+  border-color: #b7dea0;
+}
+
+.meca-device-pill--info {
+  background-color: #e3f2fd;
+  color: #155a8a;
+  border-color: #b6d8f2;
+}
+
+.meca-device-hierarchy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.meca-device-node {
+  padding: 12px 14px;
+  background-color: #eef5fa;
+  border-radius: 12px;
+  border: 1px solid #d1e1eb;
+}
+
+.meca-device-node-label {
+  font-size: 0.7rem;
+  color: #4f6671;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.meca-device-node-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #152024;
+}
+
+.meca-device-node-name {
+  font-size: 0.82rem;
+  color: #4f6671;
+  margin-top: 2px;
+}
+
+/* --- Machine Assignment Card --- */
+.meca-device-machine-details {
+  padding: 14px 16px;
+  background-color: #e8f3fa;
+  border: 1px solid #c5dae7;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meca-device-machine-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 750;
+  font-size: 0.98rem;
+  color: #152024;
+}
+
+.meca-device-machine-name {
+  font-size: 0.86rem;
+  color: #4f6671;
+  margin-top: 2px;
+}
+
+.meca-device-no-machine {
+  padding: 18px 16px;
+  background-color: #eef5fa;
+  border: 1px dashed #c5d9e6;
+  border-radius: 12px;
+  text-align: center;
+  color: #4f6671;
+}
+
+.meca-device-no-machine strong {
+  color: #152024;
+  font-size: 0.88rem;
+}
+
+.meca-device-no-machine p {
+  margin: 4px 0 0 0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .meca-device-header,
+  .meca-device-token-card,
+  .meca-device-hierarchy-card,
+  .meca-device-machine-card {
+    padding: 14px 16px;
+  }
+
+  .meca-device-btn-query {
+    width: 100%;
+  }
+}

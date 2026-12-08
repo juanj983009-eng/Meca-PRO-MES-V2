@@ -1,0 +1,2302 @@
+/* ==========================================================================
+   Meca-PRO MES V2 — Identity & Access Management Styles
+   Scoped strictly to .meca-identity-* / .meca-role* (celeste, azul grisáceo, carbón y lima)
+   ========================================================================== */
+
+/* --- Page Canvas Overrides --- */
+.meca-app:has(.meca-identity-page),
+.meca-app-main:has(.meca-identity-page) {
+  background: #edf5fa;
+  font-family: 'Manrope', var(--font-sans);
+  color: #182226;
+}
+
+.meca-app-main:has(.meca-identity-page) {
+  padding-top: 16px;
+}
+
+.meca-identity-page {
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 0 36px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* --- Header & Charcoal Pill Tabs --- */
+.meca-identity-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #eaf2f7;
+  border: 1px solid #d1e1eb;
+  border-radius: 18px;
+  padding: 14px 20px;
+}
+
+.meca-identity-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.meca-identity-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.meca-identity-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #465e69;
+}
+
+.meca-identity-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d5f73b;
+  border: 1px solid #9db81e;
+  flex-shrink: 0;
+}
+
+.meca-identity-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #152024;
+}
+
+.meca-identity-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #4f6671;
+}
+
+.meca-identity-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background-color: #182226;
+  border-radius: 13px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.meca-identity-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #d6e2e8;
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 600;
+  font-size: 0.81rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.meca-identity-tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.meca-identity-tab-btn--active {
+  background-color: #d5f73b;
+  color: #182226;
+  font-weight: 750;
+}
+
+.meca-identity-tab-btn--active:hover {
+  background-color: #d5f73b;
+  color: #182226;
+}
+
+.meca-identity-tab-btn:focus-visible {
+  outline: 2px solid #d5f73b;
+  outline-offset: 1px;
+}
+
+.meca-identity-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #f4f9fc;
+}
+
+.meca-identity-tab-btn--active .meca-identity-tab-count {
+  background-color: #182226;
+  color: #d5f73b;
+}
+
+/* --- Buttons & Inputs --- */
+.meca-identity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid #c7d9e5;
+  background-color: #f4f9fc;
+  color: #22353d;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.meca-identity-btn:hover:not(:disabled) {
+  background-color: #dceaf3;
+  color: #152024;
+  border-color: #b7cede;
+}
+
+.meca-identity-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.meca-identity-btn:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 2px;
+}
+
+.meca-identity-btn--primary {
+  background-color: #d5f73b;
+  color: #182226;
+  border-color: #bede28;
+  font-weight: 750;
+}
+
+.meca-identity-btn--primary:hover:not(:disabled) {
+  background-color: #c7ea2c;
+  border-color: #b1d31f;
+}
+
+.meca-identity-btn--sm {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+  border-radius: 8px;
+}
+
+.meca-identity-btn--danger {
+  background-color: #fef1f1;
+  color: #b42318;
+  border-color: #f5b8b8;
+}
+
+.meca-identity-btn--danger:hover:not(:disabled) {
+  background-color: #fde3e3;
+  color: #911a12;
+}
+
+.meca-identity-btn--ok {
+  background-color: #e8f7df;
+  color: #1f4e1c;
+  border-color: #b7dea0;
+}
+
+.meca-identity-btn--ok:hover:not(:disabled) {
+  background-color: #d7f0c9;
+  color: #163b14;
+}
+
+.meca-identity-input,
+.meca-identity-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.84rem;
+  color: #152024;
+  background-color: #ffffff;
+  border: 1px solid #c7d9e5;
+  border-radius: 10px;
+  padding: 7px 11px;
+  min-height: 36px;
+  transition: border-color 0.14s ease;
+}
+
+.meca-identity-input:focus,
+.meca-identity-select:focus {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+}
+
+.meca-identity-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #465e69;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* --- Toolbar --- */
+.meca-identity-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  background-color: #eaf2f7;
+  border: 1px solid #d1e1eb;
+  border-radius: 16px;
+  padding: 11px 14px;
+}
+
+.meca-identity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.meca-identity-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+  min-width: 190px;
+}
+
+.meca-identity-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #536e7a;
+  pointer-events: none;
+}
+
+.meca-identity-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 11px 6px 33px;
+  border-radius: 10px;
+  border: 1px solid #c7d9e5;
+  background-color: #f7fbfd;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.meca-identity-search-input:focus {
+  outline: 2px solid #182226;
+  outline-offset: 1px;
+  background-color: #ffffff;
+}
+
+.meca-identity-filter-select {
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid #c7d9e5;
+  background-color: #f7fbfd;
+  color: #152024;
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.meca-identity-summary {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4f6671;
+  white-space: nowrap;
+}
+
+/* --- Create User Form Card --- */
+.meca-identity-form-card {
+  background-color: #f4f9fc;
+  border: 1px solid #d1e1eb;
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meca-identity-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dce8f0;
+}
+
+.meca-identity-form-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 750;
+  color: #152024;
+  letter-spacing: -0.015em;
+}
+
+.meca-identity-form-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.81rem;
+  color: #4f6671;
+  line-height: 1.4;
+}
+
+.meca-identity-form-group {
+  background-color: #f8fbfd;
+  border: 1px solid #d5e3ec;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meca-identity-form-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meca-identity-form-group-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #182226;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meca-identity-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 14px;
+}
+
+.meca-identity-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.meca-identity-required-mark {
+  color: #8f3a2e;
+  font-weight: 750;
+}
+
+.meca-identity-optional-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  background-color: #e3eef5;
+  color: #48616e;
+  border: 1px solid #c9dce7;
+}
+
+.meca-identity-required-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  background-color: #eef6d6;
+  color: #36470b;
+  border: 1px solid #cde08f;
+}
+
+.meca-identity-field-help {
+  font-size: 0.74rem;
+  font-weight: 450;
+  color: #5b727d;
+  line-height: 1.35;
+}
+
+.meca-identity-field-help--warn {
+  color: #8b4c14;
+  font-weight: 600;
+}
+
+.meca-identity-scope-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.meca-identity-scope-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.meca-identity-scope-field--type {
+  flex: 0 1 230px;
+}
+
+.meca-identity-scope-field-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: #4f6671;
+}
+
+.meca-identity-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.meca-identity-form-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meca-identity-inline-editor {
+  background-color: #eef5fa;
+  border: 1px solid #c7d9e5;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- Tables (Users & Workers) --- */
+.meca-identity-section {
+  background-color: #f7fbfd;
+  border: 1px solid #d1e1eb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.meca-identity-table-wrap {
+  overflow-x: auto;
+}
+
+.meca-identity-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.84rem;
+}
+
+.meca-identity-th {
+  padding: 9px 14px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #2c414b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #c7d9e5;
+  background-color: #dceaf3;
+  white-space: nowrap;
+}
+
+.meca-identity-td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e1edf4;
+  color: #2c414b;
+  vertical-align: middle;
+}
+
+.meca-identity-table tbody tr:last-child .meca-identity-td {
+  border-bottom: none;
+}
+
+.meca-identity-table tbody tr:nth-child(odd) .meca-identity-td {
+  background-color: #f7fbfd;
+}
+
+.meca-identity-table tbody tr:nth-child(even) .meca-identity-td {
+  background-color: #edf5fa;
+}
+
+.meca-identity-table tbody tr:hover .meca-identity-td {
+  background-color: #e2eef6;
+}
+
+.meca-identity-user-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meca-identity-username {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: #152024;
+  font-size: 0.84rem;
+}
+
+.meca-identity-worker-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+}
+
+.meca-identity-worker-name {
+  font-weight: 700;
+  color: #152024;
+  font-size: 0.85rem;
+}
+
+.meca-identity-worker-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #536e7a;
+}
+
+.meca-identity-doc {
+  font-variant-numeric: tabular-nums;
+  color: #4f6671;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.meca-identity-self-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #182226;
+  color: #d5f73b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meca-identity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.meca-identity-pill--ok {
+  background-color: #e8f7df;
+  color: #1f4e1c;
+  border-color: #b7dea0;
+}
+
+.meca-identity-pill--muted {
+  background-color: #eef3f6;
+  color: #536e7a;
+  border-color: #d2dfe7;
+}
+
+.meca-identity-roles-wrap {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.meca-identity-role-chip {
+  padding: 2px 8px;
+  font-size: 0.73rem;
+  font-family: 'Manrope', var(--font-sans);
+  border-radius: 7px;
+  background-color: #e3f2fd;
+  color: #155a8a;
+  border: 1px solid #b6d8f2;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meca-identity-scopes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.meca-identity-scope-chip {
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  border-radius: 7px;
+  background-color: #eaf2f7;
+  color: #2c414b;
+  border: 1px solid #d1e1eb;
+  font-weight: 600;
+}
+
+.meca-identity-no-scopes {
+  color: #5d7480;
+  font-size: 0.79rem;
+}
+
+.meca-identity-actions-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --- States & Notices --- */
+.meca-identity-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 14px;
+  background-color: #e6f1f8;
+  border: 1px solid #c3d9e8;
+  border-radius: 13px;
+  font-size: 0.83rem;
+  color: #233640;
+  line-height: 1.45;
+}
+
+.meca-identity-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 20px;
+  background-color: #f4f9fc;
+  border: 1px dashed #c5d9e6;
+  border-radius: 16px;
+  color: #4f6671;
+}
+
+.meca-identity-empty-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 750;
+  color: #152024;
+}
+
+.meca-identity-empty-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #4f6671;
+}
+
+.meca-identity-error-state {
+  padding: 14px 16px;
+  background-color: #fef1f1;
+  border: 1px solid #f5b8b8;
+  border-radius: 14px;
+  color: #b42318;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meca-identity-error-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.meca-identity-error-msg {
+  margin: 0;
+  font-size: 0.83rem;
+}
+
+/* --- Pagination --- */
+.meca-identity-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #eaf2f7;
+  border-top: 1px solid #d1e1eb;
+}
+
+.meca-identity-pagination-info {
+  font-size: 0.8rem;
+  color: #4f6671;
+}
+
+.meca-identity-pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- Roles Catalog (Read-Only) --- */
+.meca-identity-notice--compact {
+  padding: 8px 13px;
+  font-size: 0.81rem;
+  align-items: center;
+}
+
+.meca-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.meca-role-card {
+  background-color: #f7fbfd;
+  border: 1px solid #c9dce8;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  cursor: default;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.meca-role-card--blue {
+  background-color: #e0edf5;
+  border-color: #c1d9e6;
+}
+
+.meca-role-card--lime {
+  background-color: #eff7df;
+  border-color: #cbdca9;
+}
+.meca-role-card--dark {
+  background-color: #23343a;
+  border-color: #354f59;
+}
+.meca-role-card--dark .meca-role-title {
+  color: #f5fafb;
+}
+.meca-role-card--dark .meca-role-desc {
+  color: #c1d8df;
+}
+.meca-role-card--dark .meca-role-footer {
+  border-color: #49636b;
+}
+.meca-role-card--dark .meca-role-code-label {
+  color: #bed4db;
+}
+.meca-role-card--dark .meca-role-code {
+  background: #344a51;
+  border-color: #55717a;
+  color: #e5f4bd;
+}
+.meca-role-card--dark .meca-role-icon-badge {
+  background: #344b52;
+  border-color: #57717b;
+}
+.meca-role-card--dark .meca-role-icon {
+  color: #d5f73b;
+}
+.meca-role-card--lime .meca-role-icon-badge {
+  background: #e1f0bf;
+  border-color: #c4d99b;
+}
+
+.meca-role-card:hover {
+  border-color: #a8c6d3;
+  box-shadow: 0 6px 18px #24444f12;
+}
+.meca-role-card--dark:hover {
+  border-color: #718f99;
+}
+.meca-role-card--lime:hover {
+  border-color: #a9c87c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meca-role-card {
+    animation: meca-role-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .meca-role-card:nth-child(2) {
+    animation-delay: 35ms;
+  }
+  .meca-role-card:nth-child(3) {
+    animation-delay: 70ms;
+  }
+  .meca-role-card:nth-child(4) {
+    animation-delay: 105ms;
+  }
+  .meca-role-card:nth-child(5) {
+    animation-delay: 140ms;
+  }
+  .meca-role-card:nth-child(6) {
+    animation-delay: 175ms;
+  }
+  .meca-role-card:nth-child(7) {
+    animation-delay: 210ms;
+  }
+  .meca-role-card:nth-child(8) {
+    animation-delay: 245ms;
+  }
+  .meca-role-card:nth-child(9) {
+    animation-delay: 280ms;
+  }
+  @keyframes meca-role-enter {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meca-role-card {
+    transition: none;
+  }
+}
+
+.meca-role-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.meca-role-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: #e3eff7;
+  border: 1px solid #c7d9e5;
+  flex-shrink: 0;
+}
+
+.meca-role-icon {
+  color: #182226;
+  flex-shrink: 0;
+}
+
+.meca-role-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #152024;
+  overflow-wrap: anywhere;
+}
+
+.meca-role-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #3e5560;
+  line-height: 1.46;
+  flex: 1;
+}
+
+.meca-role-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid #d9e7f0;
+}
+
+.meca-role-code-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #566e7a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meca-role-code-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #9bc925;
+  flex-shrink: 0;
+}
+
+.meca-role-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.73rem;
+  font-weight: 650;
+  background-color: #e4eff6;
+  color: #1d2d34;
+  padding: 2px 8px;
+  border-radius: 7px;
+  border: 1px solid #c3d7e4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .meca-roles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .meca-identity-header,
+  .meca-identity-toolbar,
+  .meca-identity-form-card {
+    padding: 14px 16px;
+  }
+
+  .meca-identity-form-group {
+    padding: 12px;
+  }
+
+  .meca-identity-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meca-identity-scope-field,
+  .meca-identity-scope-field--type {
+    flex: 1 1 100%;
+  }
+
+  .meca-identity-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-identity-form-actions-buttons {
+    width: 100%;
+  }
+
+  .meca-identity-form-actions-buttons .meca-identity-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ============================================================================
+   Users Table Refinement (.meca-identity-section--users / --users)
+   Matches Audit carbón header + light celeste alternating rows
+   ============================================================================ */
+.meca-identity-section--users {
+  background-color: #ffffff;
+  border-color: #c7d9e5;
+  box-shadow: 0 4px 16px rgba(24, 34, 38, 0.04);
+}
+
+.meca-identity-table--users .meca-identity-th {
+  background-color: #222d31;
+  color: #e3eff5;
+  border-bottom: 1px solid #182226;
+  padding: 11px 14px;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
+}
+
+.meca-users-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  margin: -4px -7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.meca-users-sort-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.meca-users-sort-btn.is-sorted {
+  background-color: rgba(213, 247, 59, 0.14);
+  border-color: rgba(213, 247, 59, 0.35);
+  color: #d5f73b;
+}
+
+.meca-users-sort-btn:focus-visible {
+  outline: 2px solid #d5f73b;
+  outline-offset: 2px;
+}
+
+.meca-users-sort-idle {
+  opacity: 0.55;
+}
+
+.meca-identity-table--users tbody tr:nth-child(odd) .meca-identity-td {
+  background-color: #ffffff;
+}
+
+.meca-identity-table--users tbody tr:nth-child(even) .meca-identity-td {
+  background-color: #f2f7fb;
+}
+
+.meca-identity-table--users tbody tr:hover .meca-identity-td {
+  background-color: #e6f1f8;
+}
+
+.meca-identity-table--users .meca-identity-td {
+  border-bottom: 1px solid #e1ecf3;
+}
+
+.meca-identity-table--users .meca-identity-username {
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 750;
+  font-size: 0.87rem;
+  color: #152024;
+}
+
+.meca-identity-table--users .meca-identity-role-chip {
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 700;
+  font-size: 0.74rem;
+  background-color: #eaf2f7;
+  color: #182226;
+  border-color: #c5dae8;
+}
+
+.meca-identity-table--users .meca-identity-scope-chip {
+  background-color: #f4f9fc;
+  color: #354c57;
+  border-color: #d1e1eb;
+}
+
+.meca-identity-table--users .meca-identity-actions-cell {
+  gap: 5px;
+}
+
+.meca-identity-table--users .meca-identity-actions-cell .meca-identity-btn--sm {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  background-color: #f7fbfd;
+  border-color: #c7d9e5;
+  color: #253135;
+}
+
+.meca-identity-table--users
+  .meca-identity-actions-cell
+  .meca-identity-btn--sm:hover:not(:disabled) {
+  background-color: #e2eef6;
+  border-color: #9cb9cd;
+}
+
+.meca-identity-table--users
+  .meca-identity-actions-cell
+  .meca-identity-btn--danger {
+  background-color: #fdf0ef;
+  border-color: #eab3b0;
+  color: #8f231e;
+}
+
+.meca-identity-table--users
+  .meca-identity-actions-cell
+  .meca-identity-btn--danger:hover:not(:disabled) {
+  background-color: #fae1df;
+  border-color: #dc9490;
+}
+
+.meca-identity-table--users .meca-identity-actions-cell .meca-identity-btn--ok {
+  background-color: #eef8d3;
+  border-color: #c5e17a;
+  color: #2c3b07;
+}
+
+/* ============================================================================
+   Create User Modal (.meca-cu-*) — Compact Meca-PRO Modal
+   ============================================================================ */
+.meca-cu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(21, 32, 36, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+.meca-cu-dialog {
+  width: 100%;
+  max-width: 740px;
+  max-height: min(94vh, 840px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #c7d9e5;
+  background-color: #f4f9fc;
+  color: #152024;
+  font-family:
+    'Manrope',
+    'IBM Plex Sans',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  box-shadow: 0 20px 44px rgba(21, 32, 36, 0.22);
+}
+
+.meca-cu-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: #eaf2f7;
+  border-bottom: 1px solid #d1e1eb;
+}
+
+.meca-cu-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.meca-cu-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background-color: #182226;
+  color: #d5f73b;
+}
+
+.meca-cu-eyebrow {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4f6671;
+}
+
+.meca-cu-title {
+  margin: 1px 0 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: #152024;
+  letter-spacing: -0.015em;
+}
+
+.meca-cu-close {
+  flex-shrink: 0;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #4f6671;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.meca-cu-close:hover:not(:disabled) {
+  background-color: #dce9f1;
+  color: #152024;
+}
+
+.meca-cu-close:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 2px;
+}
+
+.meca-cu-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 20px;
+}
+
+.meca-cu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.meca-cu-group {
+  background-color: #f8fbfd;
+  border: 1px solid #d5e3ec;
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.meca-cu-group-title {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 750;
+  color: #2c414b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meca-cu-grid {
+  display: grid;
+  gap: 10px 12px;
+}
+
+.meca-cu-grid--3 {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 1fr);
+}
+
+.meca-cu-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.meca-cu-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background-color: #eaf2f7;
+  border-top: 1px solid #d1e1eb;
+}
+
+.meca-cu-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.meca-cu-dialog--compact {
+  max-width: 560px;
+}
+
+.meca-cu-dialog--medium {
+  max-width: 640px;
+}
+
+.meca-cu-roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meca-cu-role-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d1e1eb;
+  background-color: #f8fbfd;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.meca-cu-role-option:hover {
+  background-color: #edf5fa;
+  border-color: #b2cad9;
+}
+
+.meca-cu-role-option.is-checked {
+  background-color: #eef8d3;
+  border-color: #bed973;
+}
+
+.meca-cu-role-option input[type='checkbox'] {
+  margin-top: 3px;
+  accent-color: #182226;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.meca-cu-role-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meca-cu-role-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #152024;
+}
+
+.meca-cu-role-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 650;
+  background-color: #e4eff6;
+  color: #2c414b;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid #c7d9e5;
+}
+
+.meca-cu-role-desc {
+  font-size: 0.78rem;
+  color: #4f6671;
+  line-height: 1.4;
+}
+
+/* ============================================================================
+   Workers Table Refinement (.meca-workers-container / --workers)
+   Proportioned desktop width, carbón header, non-clickable celeste rows
+   ============================================================================ */
+.meca-workers-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meca-identity-section--workers {
+  background-color: #ffffff;
+  border-color: #c7d9e5;
+  box-shadow: 0 4px 16px rgba(24, 34, 38, 0.04);
+}
+
+.meca-identity-table--workers .meca-identity-th {
+  background-color: #222d31;
+  color: #e3eff5;
+  border-bottom: 1px solid #182226;
+  padding: 11px 14px;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
+}
+
+.meca-workers-col-name {
+  width: 54%;
+}
+
+.meca-workers-col-doc {
+  width: 26%;
+}
+
+.meca-workers-col-status {
+  width: 20%;
+}
+
+.meca-identity-table--workers .meca-identity-td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #e1ecf3;
+  cursor: default;
+}
+
+.meca-identity-table--workers tbody tr:nth-child(odd) .meca-identity-td {
+  background-color: #ffffff;
+}
+
+.meca-identity-table--workers tbody tr:nth-child(even) .meca-identity-td {
+  background-color: #f2f7fb;
+}
+
+.meca-identity-table--workers tbody tr:hover .meca-identity-td {
+  background-color: #f2f7fb;
+}
+
+.meca-identity-table--workers tbody tr:nth-child(odd):hover .meca-identity-td {
+  background-color: #ffffff;
+}
+
+.meca-identity-table--workers .meca-identity-worker-name {
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 750;
+  font-size: 0.87rem;
+  color: #152024;
+}
+
+.meca-identity-table--workers .meca-identity-worker-code {
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #536e7a;
+}
+
+.meca-identity-table--workers .meca-identity-doc {
+  font-family: 'Manrope', var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #2c414b;
+}
+
+@media (max-width: 720px) {
+  .meca-cu-grid--3,
+  .meca-cu-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .meca-cu-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .meca-cu-dialog {
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .meca-cu-header,
+  .meca-cu-body,
+  .meca-cu-footer {
+    padding-inline: 14px;
+  }
+
+  .meca-cu-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-cu-footer-actions {
+    margin-left: 0;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .meca-cu-footer-actions .meca-identity-btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+/* --- Refined Scope Builder & Ámbitos Modal --- */
+.meca-scope-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meca-scope-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #eef4f8;
+  border: 1px solid #d3e1eb;
+}
+
+.meca-scope-assigned {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #d3e1eb;
+}
+
+.meca-scope-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-scope-section-title {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #465d68;
+}
+
+.meca-scope-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: #eaf2f7;
+  border: 1px solid #cddde8;
+  color: #2c414b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meca-scope-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meca-scope-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #f6fafd;
+  border: 1px solid #dce8f0;
+}
+
+.meca-scope-row-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.meca-scope-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: #222d31;
+  color: #f4f9fc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.meca-scope-level--plant {
+  background-color: #dcebf5;
+  color: #1b4358;
+  border: 1px solid #b9d3e4;
+}
+
+.meca-scope-level--area {
+  background-color: #ecf8b4;
+  color: #2d3a04;
+  border: 1px solid #c9df57;
+}
+
+.meca-scope-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1c262a;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.meca-scope-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid #d5e2eb;
+  background-color: #ffffff;
+  color: #4f6671;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.meca-scope-remove-btn:hover:not(:disabled) {
+  background-color: #fdf2f1;
+  border-color: #e4b6b1;
+  color: #8b2b24;
+}
+
+.meca-scope-remove-btn:focus-visible {
+  outline: 2px solid #222d31;
+  outline-offset: 2px;
+}
+
+.meca-scope-remove-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.meca-scope-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #546c77;
+}
+
+@media (max-width: 640px) {
+  .meca-scope-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-scope-row-info {
+    flex-wrap: wrap;
+  }
+
+  .meca-scope-remove-btn {
+    align-self: flex-end;
+  }
+}
+
+/* --- Refined Create User Modal (.meca-cu-dialog--create) --- */
+.meca-cu-body {
+  scrollbar-width: thin;
+  scrollbar-color: #b7cad7 transparent;
+}
+
+.meca-cu-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.meca-cu-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.meca-cu-body::-webkit-scrollbar-thumb {
+  background-color: #c2d4e0;
+  border-radius: 999px;
+}
+
+.meca-cu-body::-webkit-scrollbar-thumb:hover {
+  background-color: #9cb5c6;
+}
+
+.meca-cu-dialog--create {
+  max-width: 880px;
+  max-height: min(92vh, 820px);
+}
+
+.meca-cu-dialog--create .meca-cu-header {
+  padding: 11px 20px;
+}
+
+.meca-cu-dialog--create .meca-cu-body {
+  padding: 12px 20px 14px;
+}
+
+.meca-cu-dialog--create .meca-cu-form {
+  gap: 10px;
+}
+
+.meca-cu-dialog--create .meca-cu-footer {
+  padding: 10px 20px;
+}
+
+.meca-cu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dce8f0;
+}
+
+.meca-cu-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.meca-cu-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meca-cu-section-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1c262a;
+  letter-spacing: -0.01em;
+}
+
+.meca-cu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meca-cu-badge--required {
+  background-color: #ecf8b4;
+  border: 1px solid #c9df57;
+  color: #2d3a04;
+}
+
+.meca-cu-badge--optional {
+  background-color: #e9f1f7;
+  border: 1px solid #cddde8;
+  color: #425a66;
+}
+
+.meca-cu-hint {
+  font-size: 0.74rem;
+  color: #4f6671;
+  line-height: 1.3;
+}
+
+.meca-cu-hint--warn {
+  color: #8b4c14;
+  font-weight: 600;
+}
+
+.meca-scope-builder--compact {
+  gap: 8px;
+}
+
+.meca-scope-builder--compact .meca-scope-composer {
+  padding: 9px 12px;
+  background-color: #eef4f8;
+  border: 1px solid #d5e2eb;
+  border-radius: 10px;
+}
+
+.meca-scope-builder--compact .meca-scope-assigned {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  gap: 6px;
+}
+
+.meca-scope-builder--compact .meca-scope-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+@media (max-width: 640px) {
+  .meca-scope-builder--compact .meca-scope-rows {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Refined "Preparar nuevo ámbito" Controls --- */
+.meca-scope-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.95fr) minmax(200px, 1.25fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.meca-scope-controls-grid--single {
+  grid-template-columns: minmax(220px, 1fr) auto;
+}
+
+.meca-scope-composer .meca-identity-scope-field {
+  flex: none;
+  min-width: 0;
+}
+
+.meca-scope-composer .meca-identity-scope-field-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #324852;
+}
+
+.meca-scope-composer .meca-identity-select {
+  height: 36px;
+  min-height: 36px;
+  border: 1px solid #c2d4e0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1c262a;
+  padding: 0 11px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.meca-scope-composer .meca-identity-select:focus {
+  outline: none;
+  border-color: #5b7c8e;
+}
+
+.meca-scope-composer .meca-identity-select:focus-visible {
+  outline: none;
+  border-color: #222d31;
+  box-shadow: 0 0 0 3px rgba(183, 214, 36, 0.35);
+}
+
+.meca-scope-composer .meca-identity-select:disabled {
+  background-color: #e6eff5;
+  color: #6b808a;
+  cursor: not-allowed;
+}
+
+.meca-scope-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #b8cddb;
+  background-color: #ffffff;
+  color: #1c262a;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.meca-scope-add-btn:hover:not(:disabled) {
+  background-color: #e3eef6;
+  border-color: #97b3c5;
+}
+
+.meca-scope-add-btn:focus-visible {
+  outline: none;
+  border-color: #222d31;
+  box-shadow: 0 0 0 3px rgba(183, 214, 36, 0.35);
+}
+
+.meca-scope-add-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.meca-scope-composer-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #4f6671;
+  line-height: 1.35;
+}
+
+.meca-scope-composer-hint--warn {
+  color: #8b4c14;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .meca-scope-controls-grid,
+  .meca-scope-controls-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .meca-scope-add-btn {
+    width: 100%;
+  }
+}
+
+/* --- Workers Split Layout & Summary Panel --- */
+.meca-workers-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 380px);
+  align-items: start;
+  gap: 18px;
+}
+
+.meca-workers-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meca-workers-summary-panel {
+  min-width: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background-color: #f4f9fc;
+  border: 1px solid #cddde8;
+  color: #1c262a;
+}
+
+.meca-workers-summary-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meca-workers-summary-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meca-workers-summary-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #b7d624;
+  flex-shrink: 0;
+}
+
+.meca-workers-summary-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #1c262a;
+}
+
+.meca-workers-summary-scope {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #4f6671;
+  line-height: 1.35;
+}
+
+.meca-workers-summary-total-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #222d31;
+  color: #f4f9fc;
+}
+
+.meca-workers-summary-total-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cde0eb;
+}
+
+.meca-workers-summary-total-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #d5f73b;
+}
+
+.meca-workers-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meca-workers-summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background-color: #ffffff;
+  border: 1px solid #d5e2eb;
+}
+
+.meca-workers-summary-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4f6671;
+}
+
+.meca-workers-summary-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.meca-workers-summary-swatch--active {
+  background-color: #9ec015;
+}
+
+.meca-workers-summary-swatch--inactive {
+  background-color: #7f9aa9;
+}
+
+.meca-workers-summary-stat-value {
+  font-size: 1.15rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #1c262a;
+}
+
+.meca-workers-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d5e2eb;
+}
+
+.meca-workers-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meca-workers-chart-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #24353d;
+}
+
+.meca-workers-chart-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.meca-workers-donut-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meca-workers-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.meca-workers-donut-center strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1c262a;
+  font-variant-numeric: tabular-nums;
+}
+
+.meca-workers-donut-center small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #536974;
+}
+
+.meca-workers-chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.meca-workers-chart-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: #f4f9fc;
+  border: 1px solid #dce8f0;
+  font-size: 0.78rem;
+  color: #1c262a;
+}
+
+.meca-workers-chart-legend-item.is-zero {
+  opacity: 0.75;
+}
+
+.meca-workers-chart-legend-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.meca-workers-chart-legend-values {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meca-workers-chart-legend-pct {
+  font-size: 0.72rem;
+  color: #536974;
+}
+
+.meca-workers-chart-caption {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #4f6671;
+}
+
+.meca-workers-summary-filtered {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background-color: #eef4f8;
+  border: 1px solid #d3e1eb;
+}
+
+.meca-workers-summary-filtered-title {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2c414b;
+}
+
+.meca-workers-summary-filtered-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #364952;
+  font-variant-numeric: tabular-nums;
+}
+
+.meca-workers-summary-state {
+  padding: 12px;
+  border-radius: 11px;
+  background-color: #eef4f8;
+  border: 1px solid #d5e2eb;
+  font-size: 0.82rem;
+  color: #4f6671;
+  line-height: 1.4;
+}
+
+.meca-workers-summary-state--error {
+  background-color: #fdf3f2;
+  border-color: #e7beb9;
+  color: #84261f;
+}
+
+@media (max-width: 1120px) {
+  .meca-workers-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .meca-workers-summary-panel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .meca-workers-chart-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meca-workers-donut-wrap {
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meca-workers-summary-panel *,
+  .meca-workers-chart-card * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
